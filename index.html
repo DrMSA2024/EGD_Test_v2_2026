@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Engineering Graphics & Design Lab | Sessional Test 2026</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    /* Light Mode (Default) */
+    :root {
+      --bg-gradient-start: #e8f5e9;
+      --bg-gradient-end: #a5d6a7;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --text-primary: #1b3b1f;
+      --text-secondary: #2c5a2e;
+      --input-bg: #ffffff;
+      --input-border: #c8e6d9;
+      --btn-primary: linear-gradient(95deg, #1f5e2a, #0f3b1a);
+      --btn-shadow: #0a2a12;
+      --btn-restart: linear-gradient(95deg, #2c5282, #1a365d);
+      --warning-bg: #fef9e3;
+      --warning-border: #ffb74d;
+      --question-bg: #f1f8e9;
+      --question-border: #2e7d32;
+      --footer-text: #1e3c2c;
+      --attempt-badge: #ff9800;
+    }
+
+    body.dark {
+      --bg-gradient-start: #0a1f0e;
+      --bg-gradient-end: #1a3a1f;
+      --card-bg: #1e2a1e;
+      --text-primary: #e0f2e0;
+      --text-secondary: #c8e6c9;
+      --input-bg: #2c3a2c;
+      --input-border: #4a6e4a;
+      --btn-primary: linear-gradient(95deg, #2e7d32, #1b5e20);
+      --btn-shadow: #0a2a0a;
+      --btn-restart: linear-gradient(95deg, #1565c0, #0d47a1);
+      --warning-bg: #3e2a1f;
+      --warning-border: #ff8c42;
+      --question-bg: #2a3a2a;
+      --question-border: #4caf50;
+      --footer-text: #c8e6c9;
+      --attempt-badge: #ffb74d;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    /* Dark mode toggle button */
+    .dark-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--card-bg);
+      border: none;
+      border-radius: 60px;
+      width: 48px;
+      height: 48px;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+      transition: transform 0.1s;
+    }
+    .dark-toggle:active {
+      transform: scale(0.94);
+    }
+
+    .container {
+      background: var(--card-bg);
+      border-radius: 32px;
+      padding: 24px 22px;
+      width: 100%;
+      max-width: 800px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(2px);
+      margin-top: 20px;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .logo {
+      width: 85px;
+      height: auto;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+      border-radius: 20px;
+    }
+    .jamia-info {
+      text-align: left;
+    }
+    .jamia-info h1 {
+      font-size: 1.7rem;
+      color: var(--text-primary);
+    }
+    .jamia-info p, .jamia-info h2 {
+      color: var(--text-secondary);
+    }
+    h2 {
+      text-align: center;
+      color: var(--text-primary);
+      margin: 16px 0;
+      border-left: 6px solid #4caf50;
+      padding-left: 15px;
+    }
+
+    /* Instruction banner */
+    .instruction-banner {
+      background: var(--warning-bg);
+      border-left: 8px solid var(--warning-border);
+      padding: 16px 20px;
+      border-radius: 24px;
+      margin-bottom: 25px;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+    .highlight {
+      background: #ffecb3;
+      padding: 4px 10px;
+      border-radius: 30px;
+      font-weight: bold;
+      color: #5d3a1a;
+    }
+    body.dark .highlight {
+      background: #ffb74d;
+      color: #2c1a0c;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin: 14px 0 5px;
+      color: var(--text-primary);
+    }
+    input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid var(--input-border);
+      border-radius: 24px;
+      font-size: 1rem;
+      background: var(--input-bg);
+      color: var(--text-primary);
+    }
+    input:focus {
+      border-color: #2e7d32;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(46,125,50,0.3);
+    }
+
+    button {
+      background: var(--btn-primary);
+      color: white;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 44px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-top: 24px;
+      box-shadow: 0 6px 0 var(--btn-shadow);
+      transition: 0.08s linear;
+    }
+    button:active {
+      transform: translateY(2px);
+      box-shadow: 0 3px 0 var(--btn-shadow);
+    }
+    button:disabled {
+      opacity: 0.6;
+      transform: none;
+      cursor: not-allowed;
+    }
+    .restart-btn {
+      background: var(--btn-restart);
+      box-shadow: 0 6px 0 #0f2c44;
+    }
+    .attempt-badge {
+      background: var(--attempt-badge);
+      color: #2c2c2c;
+      border-radius: 40px;
+      padding: 5px 12px;
+      font-weight: bold;
+      display: inline-block;
+      font-size: 0.8rem;
+    }
+    .student-detail-box {
+      background: var(--question-bg);
+      padding: 18px;
+      border-radius: 28px;
+      margin-bottom: 25px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+    }
+    .student-detail-box p {
+      background: var(--card-bg);
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin: 0;
+    }
+    .question-card {
+      background: var(--question-bg);
+      border-radius: 28px;
+      padding: 18px 22px;
+      margin: 18px 0;
+      border-left: 12px solid var(--question-border);
+      color: var(--text-primary);
+    }
+    .question-card strong {
+      color: #4caf50;
+      font-size: 1.1rem;
+    }
+    .log-area {
+      background: rgba(0,0,0,0.1);
+      border-radius: 20px;
+      padding: 12px;
+      margin-top: 18px;
+      font-size: 12px;
+      max-height: 120px;
+      overflow-y: auto;
+      font-family: monospace;
+      color: var(--text-primary);
+    }
+    footer {
+      margin-top: 25px;
+      text-align: center;
+      color: var(--footer-text);
+    }
+    footer img {
+      width: 48px;
+      border-radius: 50%;
+      background: white;
+      padding: 5px;
+    }
+    .blocked-message {
+      background: #c62828;
+      color: white;
+      padding: 14px;
+      border-radius: 28px;
+      text-align: center;
+    }
+    @media (max-width: 600px) {
+      .container {
+        padding: 18px;
+      }
+      .header-content {
+        flex-direction: column;
+        text-align: center;
+      }
+      .jamia-info {
+        text-align: center;
+      }
+      .dark-toggle {
+        top: 12px;
+        right: 12px;
+        width: 42px;
+        height: 42px;
+      }
+    }
+  </style>
+</head>
+<body>
+<button class="dark-toggle" id="darkModeToggle" aria-label="Dark Mode">🌙</button>
+
+<header>
+  <div class="header-content">
+    <img id="logo" src="Jamia-Hamdard-University_Logo.png" alt="Jamia Hamdard Logo" class="logo" onerror="this.src='https://placehold.co/85x85?text=JH'">
+    <div class="jamia-info">
+      <h1>Jamia Hamdard</h1>
+      <p>Department of Computer Science and Engineering<br>School of Engineering Sciences and Technology</p>
+      <p><strong>Sessional Test 2026</strong> | Engineering Graphics & Design Lab</p>
+      <h2>Even Semester Exam</h2>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Student Entry Section -->
+  <div id="studentForm">
+    <div class="instruction-banner">
+      <p>📢 <strong>OFFICIAL INSTRUCTIONS (Sessional Test 2026)</strong> 📢</p>
+      <p>✅ <strong>Q1 is COMPULSORY</strong> – Double-stroke Gothic lettering (35mm height).</p>
+      <p>📸 <strong>PROOF OF GENERATION:</strong> After clicking "Generate Questions", <span class="highlight">TAKE SCREENSHOT</span> immediately. This acts as your digital question paper.</p>
+      <p>🚫 <strong>Anti-Tamper:</strong> Questions cannot be altered via browser inspection. Any attempt will reset display.</p>
+      <p>🔒 <strong>Max 3 attempts only!</strong> After 3 generations, system locks permanently.</p>
+      <p>📱 Mobile friendly + Dark mode available (toggle top-right).</p>
+    </div>
+    <h2>📋 Student Credentials</h2>
+    <form id="detailsForm">
+      <label>Full Name:</label>
+      <input type="text" id="name" placeholder="e.g., Ayesha Khan" required>
+      <label>Roll Number:</label>
+      <input type="text" id="rollNumber" placeholder="e.g., 24BCS089" required>
+      <label>Enrollment Number:</label>
+      <input type="text" id="enrollmentNumber" placeholder="e.g., JH-2024-5678" required>
+      <label>Class / Section:</label>
+      <input type="text" id="class" placeholder="e.g., B.Tech CSE - B" required>
+      <button type="button" id="generateBtn">🎯 Generate Question Paper</button>
+    </form>
+    <div id="attemptInfo" style="margin-top: 16px; text-align: center; background: var(--warning-bg); border-radius: 40px; padding: 10px;">
+      📍 Attempts left: <span id="attemptCounter" style="font-weight:bold;">3</span> / 3
+    </div>
+    <!-- Activity Logs -->
+    <div class="log-area" id="activityLog">
+      📋 [System] Ready. Max 3 attempts allowed.
+    </div>
+  </div>
+
+  <!-- Questions Section -->
+  <div id="questionsSection" style="display:none;">
+    <div class="instruction-banner">
+      <p>📸 <strong>SCREENSHOT REQUIRED</strong> — This is your final question set. <strong>Q1 is compulsory (Lettering).</strong> No regeneration after submission.</p>
+      <p>🔒 <em>Attempt logged. Tampering with questions will invalidate exam.</em></p>
+    </div>
+    <h2>📄 Sessional Test 2026 | Question Paper</h2>
+    <div id="studentDetails" class="student-detail-box"></div>
+    <div id="questionList"></div>
+    <button id="restartButton" class="restart-btn">⟳ Reset & Start Over</button>
+    <div class="log-area" id="sessionLog" style="margin-top: 15px;">
+      📜 Session activity will appear here.
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p><img src="drmsa.png" alt="Dr. MSA Logo" onerror="this.style.display='none'"></p>
+  <p>developed by <strong>Dr. MSA</strong> @ 2026 | Engineering Graphics Lab</p>
+  <p>🔐 Secure Attempt Limiter | Dark Mode | Mobile Responsive</p>
+</footer>
+
+<script>
+  // -------------------- QUESTION BANKS (2026 Updated) --------------------
+  const q1Questions = [
+    "Write your full name initials and year of joining college (e.g., A.K.2024) in 35mm height uppercase double-stroke Gothic letters.",
+    "Write your favorite superhero name and year (e.g., IRONMAN2025) in 35mm height uppercase double-stroke Gothic letters.",
+    "Write your dream profession and birth year (e.g., AERONAUT2004) in 35mm height uppercase double-stroke Gothic letters.",
+    "Write 'JAMIA' and current year (e.g., JAMIA2026) in 35mm height uppercase double-stroke Gothic letters.",
+    "Write your favourite subject code and year (e.g., EGD2026) in 35mm height uppercase double-stroke Gothic letters.",
+    "Write your university abbreviation and session year (e.g., JHU2026) in 35mm height uppercase double-stroke Gothic letters.",
+    "Write the word 'DESIGN' and any even year (e.g., DESIGN2026) in 35mm height uppercase double-stroke Gothic letters.",
+    "Write 'ENGINEER' and your graduation year (e.g., ENGINEER2028) in 35mm height uppercase double-stroke Gothic letters.",
+    "Write your native city name and year (e.g., SRINAGAR2026) in 35mm height uppercase double-stroke Gothic letters.",
+    "Write a motivational word and 2026 (e.g., FOCUS2026) in 35mm height uppercase double-stroke Gothic letters.",
+    "Write your pet name and adoption year (e.g., SHERO2022) in 35mm height uppercase double-stroke Gothic letters.",
+    "Write 'TECHNOLOGY' and a futuristic year (e.g., TECH2030) in 35mm height uppercase double-stroke Gothic letters.",
+    "Write the name of a river and a historical year (e.g., YAMUNA1947) in 35mm height uppercase double-stroke Gothic letters.",
+    "Write your favorite sport and a year (e.g., CHESS2025) in 35mm height uppercase double-stroke Gothic letters.",
+    "Write 'SMART' and current year (e.g., SMART2026) in 35mm height uppercase double-stroke Gothic letters."
+  ];
+
+  const otherQuestions = [
+    "Draw the involute of a square with a side of 25 mm.",
+    "Draw the involute of a regular hexagon with side 22 mm.",
+    "Construct a plain scale to read kilometres and hectometers, RF 1:30,000, measure up to 6 km. Mark 4.2 km and 1.8 km.",
+    "Construct a diagonal scale of RF = 1:20 to show metres, decimetres, centimetres up to 5 m. Mark 3.65 m.",
+    "Draw an ellipse using the concentric circle method with major axis 130 mm and minor axis 70 mm.",
+    "Draw a parabola using the rectangle method with base 70 mm and height 45 mm.",
+    "Construct a hyperbola given transverse axis 70 mm and conjugate axis 45 mm (rectangle method).",
+    "Draw a cycloid for a circle of diameter 55 mm rolling along a straight line for one revolution.",
+    "Draw an epicycloid where rolling circle dia 35 mm, base circle dia 105 mm.",
+    "Draw a hypocycloid for rolling circle diameter 30 mm inside directing circle diameter 90 mm.",
+    "Construct a diagonal scale of RF 1:40,000 to read up to 7 km, mark 4.3 km and 5.8 km.",
+    "Draw an involute of a circle of diameter 40 mm.",
+    "Construct a plain scale to show yards and feet, RF 1:300, max 7 yards, mark 4 yards 2 feet.",
+    "Draw ellipse by four-centre method (major 100 mm, minor 60 mm).",
+    "Construct a parabola by focus-directrix method (distance 45 mm)."
+  ];
+
+  // ---------- GLOBALS ----------
+  let currentQuestionSet = [];
+  let mutationGuard = null;
+  let currentAttempts = 0;      // will load from sessionStorage
+  const MAX_ATTEMPTS = 3;
+
+  // Helper: logs to both console and UI log areas
+  function addLog(message, isError = false) {
+    const timestamp = new Date().toLocaleTimeString();
+    const logEntry = `[${timestamp}] ${message}`;
+    // main log in studentForm area
+    const logDiv = document.getElementById('activityLog');
+    if (logDiv && document.getElementById('studentForm').style.display !== 'none') {
+      const p = document.createElement('div');
+      p.textContent = logEntry;
+      p.style.color = isError ? '#ffaaaa' : 'inherit';
+      logDiv.appendChild(p);
+      logDiv.scrollTop = logDiv.scrollHeight;
+      if (logDiv.children.length > 8) logDiv.removeChild(logDiv.children[0]);
+    }
+    // also session log if visible
+    const sessionLogDiv = document.getElementById('sessionLog');
+    if (sessionLogDiv && document.getElementById('questionsSection').style.display !== 'none') {
+      const p2 = document.createElement('div');
+      p2.textContent = logEntry;
+      p2.style.color = isError ? '#ffaaaa' : 'inherit';
+      sessionLogDiv.appendChild(p2);
+      sessionLogDiv.scrollTop = sessionLogDiv.scrollHeight;
+      if (sessionLogDiv.children.length > 6) sessionLogDiv.removeChild(sessionLogDiv.children[0]);
+    }
+    console.log(logEntry);
+  }
+
+  // Attempt Management (sessionStorage persists per tab)
+  function getAttemptCount() {
+    let stored = sessionStorage.getItem('egd_attempts_2026');
+    if (stored === null) return 0;
+    return parseInt(stored, 10);
+  }
+  function setAttemptCount(val) {
+    sessionStorage.setItem('egd_attempts_2026', val);
+    currentAttempts = val;
+    updateAttemptDisplay();
+  }
+  function incrementAttempts() {
+    let curr = getAttemptCount();
+    curr++;
+    setAttemptCount(curr);
+    addLog(`⚠️ Attempt #${curr} recorded. ${MAX_ATTEMPTS - curr} remaining.`);
+    return curr;
+  }
+  function isBlocked() {
+    return getAttemptCount() >= MAX_ATTEMPTS;
+  }
+  function updateAttemptDisplay() {
+    const span = document.getElementById('attemptCounter');
+    if (span) {
+      let used = getAttemptCount();
+      let left = Math.max(0, MAX_ATTEMPTS - used);
+      span.innerText = left;
+      if (used >= MAX_ATTEMPTS) span.style.color = "#d32f2f";
+      else span.style.color = "#2e7d32";
+    }
+  }
+  function blockInterface() {
+    const genBtn = document.getElementById('generateBtn');
+    if (genBtn) genBtn.disabled = true;
+    const attemptDiv = document.getElementById('attemptInfo');
+    if (attemptDiv) {
+      attemptDiv.innerHTML = '<div class="blocked-message">🚫 MAX ATTEMPTS (3) REACHED. No further generation. Contact instructor.</div>';
+    }
+    addLog("❌ System locked: Maximum attempts exhausted.", true);
+  }
+
+  // Security: MutationObserver to block question text modifications
+  function startQuestionProtection() {
+    if (mutationGuard) mutationGuard.disconnect();
+    const container = document.getElementById('questionList');
+    if (!container) return;
+    mutationGuard = new MutationObserver((mutations) => {
+      if (!currentQuestionSet || currentQuestionSet.length !== 3) return;
+      const expectedHtml = `
+        <div class="question-card"><strong>Q1 (COMPULSORY - Lettering):</strong> ${escapeHtml(currentQuestionSet[0])}</div>
+        <div class="question-card"><strong>Q2:</strong> ${escapeHtml(currentQuestionSet[1])}</div>
+        <div class="question-card"><strong>Q3:</strong> ${escapeHtml(currentQuestionSet[2])}</div>
+      `;
+      if (container.innerHTML !== expectedHtml) {
+        container.innerHTML = expectedHtml;
+        addLog("🛡️ Tamper detected! Question content was reset to original.", true);
+      }
+    });
+    mutationGuard.observe(container, { childList: true, subtree: true, characterData: true });
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  // generate random questions
+  function generateQuestions() {
+    // Check block
+    if (isBlocked()) {
+      alert("❌ You have already used 3 attempts! Generation is locked.");
+      blockInterface();
+      return false;
+    }
+    // Validate fields
+    const name = document.getElementById("name").value.trim();
+    const roll = document.getElementById("rollNumber").value.trim();
+    const enroll = document.getElementById("enrollmentNumber").value.trim();
+    const className = document.getElementById("class").value.trim();
+    if (!name || !roll || !enroll || !className) {
+      alert("⚠️ All fields are mandatory! Please fill Name, Roll Number, Enrollment Number, and Class.");
+      addLog("Generation failed: missing student details.", true);
+      return false;
+    }
+
+    // increment attempt counter
+    const attemptNum = incrementAttempts();
+    if (attemptNum > MAX_ATTEMPTS) {
+      blockInterface();
+      alert("Limit exceeded. You cannot generate further.");
+      return false;
+    }
+
+    // Build student details display
+    const studentDiv = document.getElementById("studentDetails");
+    studentDiv.innerHTML = `
+      <p><strong>🧑‍🎓 Name:</strong> ${escapeHtml(name)}</p>
+      <p><strong>📌 Roll No:</strong> ${escapeHtml(roll)}</p>
+      <p><strong>🔢 Enrollment:</strong> ${escapeHtml(enroll)}</p>
+      <p><strong>🏛️ Class:</strong> ${escapeHtml(className)}</p>
+      <p><strong>📅 Generated:</strong> ${new Date().toLocaleString()}</p>
+      <p><strong>🎯 Attempt #:</strong> ${attemptNum}/3</p>
+    `;
+
+    // Pick Q1 random
+    const q1 = q1Questions[Math.floor(Math.random() * q1Questions.length)];
+    // Shuffle & pick 2 unique from otherQuestions
+    const shuffled = [...otherQuestions];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    const q2 = shuffled[0];
+    const q3 = shuffled[1];
+    currentQuestionSet = [q1, q2, q3];
+
+    // Render
+    const qList = document.getElementById("questionList");
+    qList.innerHTML = `
+      <div class="question-card"><strong>Q1 (COMPULSORY):</strong> ${escapeHtml(currentQuestionSet[0])}</div>
+      <div class="question-card"><strong>Q2:</strong> ${escapeHtml(currentQuestionSet[1])}</div>
+      <div class="question-card"><strong>Q3:</strong> ${escapeHtml(currentQuestionSet[2])}</div>
+    `;
+    startQuestionProtection();
+
+    // Hide form, show questions
+    document.getElementById("studentForm").style.display = "none";
+    document.getElementById("questionsSection").style.display = "block";
+
+    addLog(`✅ Question paper generated for ${name} (Roll: ${roll}) | Attempt ${attemptNum}`);
+    setTimeout(() => {
+      alert("📸 IMPORTANT: Take a SCREENSHOT of this question paper NOW! Q1 is compulsory. This serves as proof.");
+    }, 150);
+    return true;
+  }
+
+  function restartExam() {
+    if (isBlocked()) {
+      alert("You are blocked due to reaching max attempts (3). Cannot reset to generate more.");
+      addLog("Restart denied: attempt limit reached.", true);
+      return;
+    }
+    // Reset UI to form, keep attempts count (do not reset attempts counter - fairness)
+    document.getElementById("studentForm").style.display = "block";
+    document.getElementById("questionsSection").style.display = "none";
+    document.getElementById("studentDetails").innerHTML = '';
+    document.getElementById("questionList").innerHTML = '';
+    document.getElementById("detailsForm").reset();
+    if (mutationGuard) {
+      mutationGuard.disconnect();
+      mutationGuard = null;
+    }
+    addLog("🔄 Exam interface reset. You can generate remaining attempts.");
+  }
+
+  // Dark mode toggling with localStorage
+  function initDarkMode() {
+    const darkBtn = document.getElementById('darkModeToggle');
+    const isDark = localStorage.getItem('egd_darkmode') === 'true';
+    if (isDark) {
+      document.body.classList.add('dark');
+      darkBtn.textContent = '☀️';
+    } else {
+      document.body.classList.remove('dark');
+      darkBtn.textContent = '🌙';
+    }
+    darkBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      const nowDark = document.body.classList.contains('dark');
+      localStorage.setItem('egd_darkmode', nowDark);
+      darkBtn.textContent = nowDark ? '☀️' : '🌙';
+      addLog(`Dark mode ${nowDark ? 'enabled' : 'disabled'}`);
+    });
+  }
+
+  // On page load
+  window.addEventListener('DOMContentLoaded', () => {
+    initDarkMode();
+    currentAttempts = getAttemptCount();
+    updateAttemptDisplay();
+    if (isBlocked()) {
+      blockInterface();
+      addLog("System blocked: maximum attempts (3) already used in this session.", true);
+    } else {
+      addLog(`System ready. ${MAX_ATTEMPTS - currentAttempts} attempts remaining.`);
+    }
+    const genBtn = document.getElementById('generateBtn');
+    if (genBtn) genBtn.onclick = generateQuestions;
+    const restartBtn = document.getElementById('restartButton');
+    if (restartBtn) restartBtn.onclick = restartExam;
+    // Disable inspect context menu on questions container (basic)
+    document.addEventListener('contextmenu', (e) => {
+      if (e.target.closest('#questionsSection')) e.preventDefault();
+    });
+  });
+</script>
+</body>
+</html>
